@@ -61,7 +61,7 @@ Evaluated across 10 synthetic commercial contract fixtures:
 | **Total Fields Evaluated** | 61 | 60+ |
 | **Field-Level Extraction Accuracy** | **98.36%** | >= 90.0% |
 | **Triage Gate Routing Accuracy** | **100.0%** | >= 90.0% |
-| **Total Execution Latency** | **3.9 ms** | < 2.0 s |
+| **Total Execution Latency** | **4 to 7 ms** (varies by run) | < 2.0 s |
 
 ### Fixture Breakdown
 

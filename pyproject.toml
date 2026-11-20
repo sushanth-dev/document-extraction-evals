@@ -1,5 +1,5 @@
 [project]
-name = "ai-document-evals-demo"
+name = "document-extraction-evals"
 version = "0.1.0"
 description = "Production B2B contract extraction with calibrated confidence scoring, human-in-the-loop triage, and deterministic regression evals"
 readme = "README.md"

@@ -2,7 +2,7 @@
 
 **Status:** Approved  
 **Date:** 2026-11-06  
-**Repository:** `~/Development/projects/ai-document-evals-demo`  
+**Repository:** `~/Development/projects/document-extraction-evals`
 
 ## 1. Intent and Context
 Seed-stage AI startup founders and enterprise engineering teams constantly deal with LLMs hallucinating on complex legal/financial PDFs and silently degrading when prompts or models change. This repository serves as a production-grade proof of engineering capability:
@@ -13,7 +13,7 @@ Seed-stage AI startup founders and enterprise engineering teams constantly deal 
 
 ## 2. Architecture and Directory Structure
 ```
-ai-document-evals-demo/
+document-extraction-evals/
 ├── pyproject.toml            # Dependencies: pydantic>=2.0, pdfplumber, pytest, rich
 ├── README.md                 # 60-second architecture breakdown and benchmark tables
 ├── src/

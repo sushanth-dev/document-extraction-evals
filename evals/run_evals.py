@@ -134,7 +134,7 @@ def print_report(summary: dict[str, Any], export_svg_path: str | None = None) ->
 
     if export_svg_path:
         os.makedirs(os.path.dirname(os.path.abspath(export_svg_path)), exist_ok=True)
-        console.save_svg(export_svg_path, title="ai-document-evals-demo benchmark")
+        console.save_svg(export_svg_path, title="document-extraction-evals benchmark")
 
 if __name__ == "__main__":
     base_dir = os.path.dirname(__file__)
