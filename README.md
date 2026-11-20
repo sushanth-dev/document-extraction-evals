@@ -1,6 +1,6 @@
-# AI Document Evals Demo
+# Document Extraction Evals
 
-[![CI & Regression Evals](https://github.com/sushanth-dev/ai-document-evals-demo/actions/workflows/evals.yml/badge.svg)](https://github.com/sushanth-dev/ai-document-evals-demo/actions/workflows/evals.yml)
+[![CI & Regression Evals](https://github.com/sushanth-dev/document-extraction-evals/actions/workflows/evals.yml/badge.svg)](https://github.com/sushanth-dev/document-extraction-evals/actions/workflows/evals.yml)
 ![Python Version](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
@@ -61,7 +61,7 @@ Evaluated across 10 synthetic commercial contract fixtures:
 | **Total Fields Evaluated** | 61 | 60+ |
 | **Field-Level Extraction Accuracy** | **98.36%** | >= 90.0% |
 | **Triage Gate Routing Accuracy** | **100.0%** | >= 90.0% |
-| **Total Execution Latency** | **3.1 ms** | < 2.0 s |
+| **Total Execution Latency** | **3.9 ms** | < 2.0 s |
 
 ### Fixture Breakdown
 
@@ -70,11 +70,11 @@ Evaluated across 10 synthetic commercial contract fixtures:
 | `01_clean_standard_msa.txt` | 0.985 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
 | `02_missing_termination.txt` | 0.785 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 100.0% | **PASS** |
 | `03_ambiguous_payment_terms.txt` | 0.885 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
-| `04_contradictory_dates.txt` | 0.835 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 85.7% | **PASS** |
+| `04_contradictory_dates.txt` | 0.835 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 100.0% | **PASS** |
 | `05_ocr_typo_vendor.txt` | 0.985 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
 | `06_extreme_liability_cap.txt` | 0.795 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 100.0% | **PASS** |
 | `07_multi_page_spans.txt` | 0.985 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
-| `08_missing_governing_law.txt` | 0.735 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 85.7% | **PASS** |
+| `08_missing_governing_law.txt` | 0.735 | `NEEDS_HUMAN_REVIEW` | `NEEDS_HUMAN_REVIEW` | 83.3% | **PASS** |
 | `09_foreign_currency_msa.txt` | 0.985 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
 | `10_zero_dollar_nda.txt` | 0.885 | `AUTO_APPROVED` | `AUTO_APPROVED` | 100.0% | **PASS** |
 
@@ -86,8 +86,8 @@ Evaluated across 10 synthetic commercial contract fixtures:
 Clone the repository and set up dependencies with `uv` (or standard `venv`):
 
 ```bash
-git clone https://github.com/sushanth-dev/ai-document-evals-demo.git
-cd ai-document-evals-demo
+git clone https://github.com/sushanth-dev/document-extraction-evals.git
+cd document-extraction-evals
 
 # Using uv (recommended)
 uv venv
@@ -110,7 +110,7 @@ python evals/run_evals.py
 ## Directory Layout
 
 ```
-ai-document-evals-demo/
+document-extraction-evals/
 ├── pyproject.toml            # Project packaging and dependency specifications
 ├── README.md                 # Architecture, quickstart, and benchmark results
 ├── src/
@@ -133,6 +133,9 @@ ai-document-evals-demo/
 ```
 
 ---
+## About the author
+
+I'm Sushanth Kamabathula, a 17-year-old developer and FIDE-rated chess player. I played about 90 rated tournaments between 2017 and 2025, and I apply the same habit to AI systems: find the exact step where the output first went wrong, then build a check that catches it. My other public work is a research preprint on chess difficulty: [centipawn-difficulty](https://github.com/sushanth-dev/centipawn-difficulty).
 
 ## License
 MIT
