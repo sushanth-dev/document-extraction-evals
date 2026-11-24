@@ -5,6 +5,8 @@ from src.scorer import CRITICAL_FIELDS
 
 CONFIDENCE_THRESHOLD: float = 0.85
 CRITICAL_FIELD_THRESHOLD: float = 0.80
+# Hard rule: a missing must-have field always goes to a person, whatever the weighted score says.
+REQUIRED_FIELDS: tuple[str, ...] = ("governing_law",)
 
 
 def evaluate_triage(
@@ -18,6 +20,7 @@ def evaluate_triage(
     1. Overall confidence must meet or exceed CONFIDENCE_THRESHOLD (0.85).
     2. Every critical field must meet or exceed CRITICAL_FIELD_THRESHOLD (0.80).
     3. Severe warning flags (SPAN_NOT_FOUND, NUMERIC_SPAN_MISMATCH) trigger human review.
+    4. Every REQUIRED_FIELDS entry must have a value, regardless of overall confidence.
     """
     reasons: list[str] = []
 
@@ -35,6 +38,12 @@ def evaluate_triage(
             reasons.append(
                 f"Critical field '{crit_field}' confidence {conf_val:.2f} below minimum {CRITICAL_FIELD_THRESHOLD:.2f}"
             )
+
+    # 2b. Hard must-have rule: weights alone let a missing field through (0.900 with governing_law absent).
+    for req_field in REQUIRED_FIELDS:
+        score = field_scores.get(req_field)
+        if score is None or score.value is None:
+            reasons.append(f"Required field '{req_field}' is missing")
 
     # 3. Quality flag inspection across all fields
     for field_name, score in field_scores.items():

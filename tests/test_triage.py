@@ -13,6 +13,7 @@ def test_triage_auto_approved():
         "effective_date": FieldScore(value="2026-10-01", verbatim_span="2026-10-01", confidence=1.0, flags=["EXACT_SPAN_MATCH"]),
         "liability_cap_usd": FieldScore(value=100000.0, verbatim_span="$100,000", confidence=0.95, flags=["FORMAT_NORMALIZED"]),
         "termination_notice_days": FieldScore(value=30, verbatim_span="30 days", confidence=0.95, flags=["FORMAT_NORMALIZED"]),
+        "governing_law": FieldScore(value="Delaware", verbatim_span="Delaware", confidence=1.0, flags=["EXACT_SPAN_MATCH"]),
     }
     status, reasons = evaluate_triage(field_scores, overall_confidence=0.975)
     assert status == TriageStatus.AUTO_APPROVED
@@ -48,3 +49,15 @@ def test_triage_hallucinated_span_flag():
     status, reasons = evaluate_triage(field_scores, overall_confidence=0.50)
     assert status == TriageStatus.NEEDS_HUMAN_REVIEW
     assert any("SPAN_NOT_FOUND" in r or "Ghost Corp" in r for r in reasons)
+
+
+def test_triage_missing_required_field_overrides_high_score():
+    field_scores = {
+        "vendor_name": FieldScore(value="Acme Inc", verbatim_span="Acme Inc", confidence=1.0, flags=["EXACT_SPAN_MATCH"]),
+        "liability_cap_usd": FieldScore(value=100000.0, verbatim_span="$100,000", confidence=1.0, flags=["EXACT_SPAN_MATCH"]),
+        "termination_notice_days": FieldScore(value=30, verbatim_span="30 days", confidence=1.0, flags=["EXACT_SPAN_MATCH"]),
+        "governing_law": FieldScore(value=None, verbatim_span=None, confidence=0.0, flags=["FIELD_MISSING"]),
+    }
+    status, reasons = evaluate_triage(field_scores, overall_confidence=0.900)
+    assert status == TriageStatus.NEEDS_HUMAN_REVIEW
+    assert any("governing_law" in r for r in reasons)
