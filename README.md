@@ -105,6 +105,8 @@ pytest
 python evals/run_evals.py
 ```
 
+To work on the repo with a coding agent, see [docs/agent-workflow.md](docs/agent-workflow.md).
+
 ---
 
 ## Directory Layout
