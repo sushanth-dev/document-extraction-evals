@@ -17,9 +17,12 @@ FIELD_WEIGHTS: dict[str, float] = {
 }
 
 
+_WS = re.compile(r"\s+")
+
+
 def _normalize(text: str) -> str:
     """Normalize whitespace and lowercase for fuzzy comparison."""
-    return re.sub(r"\s+", " ", text).strip().lower()
+    return _WS.sub(" ", text).strip().lower()
 
 
 def _clean_numeric(text: str) -> str:
@@ -67,11 +70,11 @@ def score_field(
             flags=["NO_SPAN_GIVEN_NOT_FOUND"],
         )
 
-    norm_raw = _normalize(raw_text)
     norm_span = _normalize(span)
 
-    # 1. Exact verbatim span existence check in document
-    span_in_raw = (span in raw_text) or (norm_span in norm_raw)
+    # 1. Exact verbatim span existence check in document; normalizing the whole
+    # document is only needed when the verbatim check misses.
+    span_in_raw = (span in raw_text) or (norm_span in _normalize(raw_text))
 
     if not span_in_raw:
         return FieldScore(
