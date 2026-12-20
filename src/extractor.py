@@ -13,6 +13,8 @@ from src.triage import evaluate_triage
 
 
 PDF_MAGIC: bytes = b"%PDF"
+# Contracts are far smaller; the cap stops hostile input before the regexes run.
+MAX_TEXT_BYTES: int = 5_000_000
 
 
 def extract_text_from_file(file_path: str) -> str:
@@ -36,12 +38,14 @@ def extract_text_from_file(file_path: str) -> str:
                     text_pages.append(page_text)
         return "\n\n".join(text_pages)
 
+    if os.path.getsize(file_path) > MAX_TEXT_BYTES:
+        raise ValueError(f"File too large: {file_path} exceeds {MAX_TEXT_BYTES} bytes")
     with open(file_path, "r", encoding="utf-8") as f:
         return f.read()
 
 def _extract_vendor(raw_text: str) -> tuple[str | None, str | None]:
     # Match patterns like: between Acme Corp ("Vendor")
-    m = re.search(r'between\s+([A-Za-z0-9\s.,&]+?)\s*\([\"\'](?:Vendor|Party A)[\"\']\)', raw_text, re.IGNORECASE)
+    m = re.search(r'between\s+([A-Za-z0-9\s.,&]{1,120}?)\s*\([\"\'](?:Vendor|Party A)[\"\']\)', raw_text, re.IGNORECASE)
     if m:
         name = m.group(1).strip()
         return name, name
@@ -104,7 +108,7 @@ def _extract_payment_terms(raw_text: str) -> tuple[int | None, str | None]:
 
 def _extract_liability_cap(raw_text: str) -> tuple[float | None, str | None]:
     # Match: liability exceed $500,000 or limited to $250,000
-    m = re.search(r'(?:liability.*?(?:exceed|limited to))\s*(\$[\d,]+(?:\.\d{2})?)', raw_text, re.IGNORECASE)
+    m = re.search(r'(?:liability.{0,200}?(?:exceed|limited to))\s*(\$[\d,]+(?:\.\d{2})?)', raw_text, re.IGNORECASE)
     if m:
         span = m.group(1).strip()
         val = float(re.sub(r"[^\d.]", "", span))
@@ -114,7 +118,7 @@ def _extract_liability_cap(raw_text: str) -> tuple[float | None, str | None]:
 
 def _extract_governing_law(raw_text: str) -> tuple[str | None, str | None]:
     # Match: laws of (the State of )?California
-    m = re.search(r'laws of (?:the State of )?([A-Za-z\s]+?)(?:\.|\n|$)', raw_text, re.IGNORECASE)
+    m = re.search(r'laws of (?:the State of )?([A-Za-z\s]{1,60}?)(?:\.|\n|$)', raw_text, re.IGNORECASE)
     if m:
         state = m.group(1).strip()
         return state, state
